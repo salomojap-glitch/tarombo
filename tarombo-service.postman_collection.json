@@ -1,0 +1,713 @@
+{
+  "info": {
+    "_postman_id": "b950cf74-c47e-4d42-ac14-dd6804702693",
+    "name": "Tarombo Service API",
+    "description": "Postman Collection for Tarombo Service REST API (Auth, Persons, Spouses)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51647751",
+    "_collection_link": "https://go.postman.co/collection/51647751-b950cf74-c47e-4d42-ac14-dd6804702693?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Check if the server is running"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const body = pm.response.json();",
+                  "  pm.collectionVariables.set('user_id', body.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Register a new user. Password must be at least 8 characters."
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.collectionVariables.set('token', body.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Login and get JWT token. Token is auto-saved to collection variable."
+          },
+          "response": []
+        },
+        {
+          "name": "Me (Get Current User)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Get the currently authenticated user's profile. Requires JWT token."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Persons",
+      "item": [
+        {
+          "name": "List Persons",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/persons/?page=1&limit=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "persons",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (default: 1)"
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Items per page (default: 20)"
+                },
+                {
+                  "key": "name",
+                  "value": "",
+                  "description": "Filter by name (optional)",
+                  "disabled": true
+                },
+                {
+                  "key": "marga",
+                  "value": "",
+                  "description": "Filter by marga (optional)",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get paginated list of persons. Supports filtering by name and marga."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Person",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const body = pm.response.json();",
+                  "  pm.collectionVariables.set('person_id', body.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Raja Batak\",\n  \"marga\": \"Sinaga\",\n  \"gender\": \"male\",\n  \"child_order\": 1,\n  \"birth_date\": \"1950-06-15\",\n  \"birth_place\": \"Samosir\",\n  \"death_date\": null,\n  \"notes\": \"Leluhur marga Sinaga\",\n  \"father_id\": null,\n  \"mother_id\": null\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/persons/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "persons",
+                ""
+              ]
+            },
+            "description": "Create a new person. gender must be 'male' or 'female'. Dates format: YYYY-MM-DD. person_id is auto-saved."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Person by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/persons/{{person_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "persons",
+                "{{person_id}}",
+                ""
+              ]
+            },
+            "description": "Get a single person by ID including father, mother, spouses, and children."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Person",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Raja Batak Updated\",\n  \"marga\": \"Sinaga\",\n  \"gender\": \"male\",\n  \"child_order\": 1,\n  \"birth_date\": \"1950-06-15\",\n  \"birth_place\": \"Samosir\",\n  \"death_date\": null,\n  \"notes\": \"Catatan diperbarui\",\n  \"father_id\": null,\n  \"mother_id\": null\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/persons/{{person_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "persons",
+                "{{person_id}}",
+                ""
+              ]
+            },
+            "description": "Update an existing person by ID. All fields required."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Person",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/persons/{{person_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "persons",
+                "{{person_id}}",
+                ""
+              ]
+            },
+            "description": "Delete a person by ID. Returns 204 No Content on success."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Family Tree",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/persons/{{person_id}}/family-tree?depth=3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "persons",
+                "{{person_id}}",
+                "family-tree"
+              ],
+              "query": [
+                {
+                  "key": "depth",
+                  "value": "3",
+                  "description": "Tree depth (default: 3)"
+                }
+              ]
+            },
+            "description": "Get family tree for a person. Returns nested structure with ancestors and descendants."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Ancestors",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/persons/{{person_id}}/ancestors?depth=5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "persons",
+                "{{person_id}}",
+                "ancestors"
+              ],
+              "query": [
+                {
+                  "key": "depth",
+                  "value": "5",
+                  "description": "Ancestor depth (default: 5)"
+                }
+              ]
+            },
+            "description": "Get list of ancestors for a person up to specified depth."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Descendants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/persons/{{person_id}}/descendants?depth=5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "persons",
+                "{{person_id}}",
+                "descendants"
+              ],
+              "query": [
+                {
+                  "key": "depth",
+                  "value": "5",
+                  "description": "Descendant depth (default: 5)"
+                }
+              ]
+            },
+            "description": "Get list of descendants for a person up to specified depth."
+          },
+          "response": []
+        },
+        {
+          "name": "Add Spouse (Link Person to Spouse)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"spouse_id\": \"{{spouse_id}}\",\n  \"married_at\": \"1975-04-20\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/persons/{{person_id}}/spouses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "persons",
+                "{{person_id}}",
+                "spouses"
+              ]
+            },
+            "description": "Link an existing spouse node to a person. married_at is optional (YYYY-MM-DD)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Spouses",
+      "item": [
+        {
+          "name": "List Spouses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/spouses/?page=1&limit=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "spouses",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "name",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "marga",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get paginated list of spouses."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Spouse",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const body = pm.response.json();",
+                  "  pm.collectionVariables.set('spouse_id', body.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Boru Silitonga\",\n  \"marga\": \"Silitonga\",\n  \"gender\": \"female\",\n  \"birth_date\": \"1955-03-10\",\n  \"death_date\": null,\n  \"notes\": \"Istri pertama\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/spouses/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "spouses",
+                ""
+              ]
+            },
+            "description": "Create a new spouse node. gender: 'male' or 'female'. spouse_id auto-saved to variable."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Spouse by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/spouses/{{spouse_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "spouses",
+                "{{spouse_id}}",
+                ""
+              ]
+            },
+            "description": "Get a single spouse by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Spouse",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Boru Silitonga Updated\",\n  \"marga\": \"Silitonga\",\n  \"gender\": \"female\",\n  \"birth_date\": \"1955-03-10\",\n  \"death_date\": null,\n  \"notes\": \"Catatan diperbarui\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/spouses/{{spouse_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "spouses",
+                "{{spouse_id}}",
+                ""
+              ]
+            },
+            "description": "Update an existing spouse by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Spouse",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/spouses/{{spouse_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "spouses",
+                "{{spouse_id}}",
+                ""
+              ]
+            },
+            "description": "Delete a spouse by ID. Returns 204 No Content on success."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "person_id",
+      "value": ""
+    },
+    {
+      "key": "spouse_id",
+      "value": ""
+    }
+  ]
+}

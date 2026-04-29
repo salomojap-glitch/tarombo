@@ -1,0 +1,6 @@
+/* App.css — minimal reset, index.css handles the system */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

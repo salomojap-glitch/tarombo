@@ -1,0 +1,135 @@
+.authContainer {
+  min-height: 100vh;
+  display: flex;
+}
+
+.authSplit {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ── Brand Side (Left) ── */
+.authBrand {
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-12);
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid var(--color-border);
+}
+
+@media (min-width: 1024px) {
+  .authBrand {
+    display: flex;
+  }
+}
+
+.brandContent {
+  max-width: 480px;
+  z-index: 2;
+}
+
+.brandIcon {
+  margin-bottom: var(--space-6);
+  display: inline-flex;
+  padding: var(--space-3);
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+}
+
+.brandContent h1 {
+  font-size: var(--text-5xl);
+  margin-bottom: var(--space-4);
+}
+
+.brandContent p {
+  font-size: var(--text-lg);
+  color: var(--color-text-secondary);
+}
+
+.ornamentOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9952a' fill-opacity='0.03'%3E%3Cpath d='M30 0L60 30L30 60L0 30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: 60px 60px;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+/* ── Form Side (Right) ── */
+.authFormContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  .authFormContainer {
+    max-width: 600px;
+  }
+}
+
+.authCard {
+  width: 100%;
+  max-width: 440px;
+  padding: var(--space-8);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.authHeader {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.authHeader h2 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-2);
+}
+
+.authHeader p {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+}
+
+.errorAlert {
+  background: var(--color-error-bg);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  color: var(--color-error);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.turnstileContainer {
+  margin: var(--space-2) 0 var(--space-4);
+  min-height: 65px; /* Minimum height for turnstile widget to avoid layout shift */
+}
+
+.authFooter {
+  margin-top: var(--space-6);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.authFooter a {
+  font-weight: var(--font-medium);
+}
